@@ -2,6 +2,8 @@ const PRODUCTS = {
   apple: { name: "Apple", emoji: "🍏" },
   banana: { name: "Banana", emoji: "🍌" },
   lemon: { name: "Lemon", emoji: "🍋" },
+  blueberry: { name: "Blueberries", emoji: "🫐" },
+  strawberry_smoothie: { name: "Strawberry Smoothie", emoji: "🍓🥤" },
 };
 
 const BUNDLES = {

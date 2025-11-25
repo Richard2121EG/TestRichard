@@ -52,6 +52,42 @@ const FRUIT_FACTS = {
       "Supports skin health"
     ],
     season: "Peak season from November to March"
+  },
+  blueberry: {
+    nutrition: {
+      calories: "85 kcal",
+      fiber: "3.6g",
+      vitamin_c: "16% DV"
+    },
+    facts: [
+      "Blueberries are known as one of the richest fruit sources of antioxidants",
+      "Early American colonists called them star berries because of the blossom shape",
+      "They are one of the only naturally blue foods"
+    ],
+    benefits: [
+      "Supports brain function and memory",
+      "Helps protect cells from oxidative stress",
+      "Naturally low in sugar"
+    ],
+    season: "Best from May to August"
+  },
+  strawberry_smoothie: {
+    nutrition: {
+      calories: "150 kcal",
+      fiber: "4g",
+      vitamin_c: "90% DV"
+    },
+    facts: [
+      "Our smoothie blends ripe strawberries with oat milk for extra creaminess",
+      "A chilled smoothie helps with post-workout recovery",
+      "Strawberries were revered by ancient Romans for their medicinal powers"
+    ],
+    benefits: [
+      "Hydrating and refreshing on warm days",
+      "Provides natural energy from fruit carbs",
+      "Delivers vitamin-rich goodness in one sip"
+    ],
+    season: "Perfectly blended fresh every morning"
   }
 };
 
