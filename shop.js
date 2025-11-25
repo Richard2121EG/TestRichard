@@ -51,6 +51,7 @@ function addBundle(bundleId) {
     basket.push(`bundle_${bundleId}`);
     localStorage.setItem("basket", JSON.stringify(basket));
     renderBasketIndicator();
+    triggerFireworks();
   }
 }
 
@@ -104,6 +105,45 @@ function renderBasketIndicator() {
   }
 }
 
+function triggerFireworks() {
+  if (!document.body) return;
+  if (document.querySelectorAll(".fireworks-container").length > 2) {
+    return;
+  }
+  const overlay = document.createElement("div");
+  overlay.className = "fireworks-container";
+  const bursts = 2;
+  for (let b = 0; b < bursts; b++) {
+    const burst = document.createElement("div");
+    burst.className = "firework-burst";
+    burst.style.left = `${25 + Math.random() * 50}%`;
+    burst.style.top = `${25 + Math.random() * 40}%`;
+
+    const core = document.createElement("span");
+    core.className = "firework-core";
+    burst.appendChild(core);
+
+    const sparkCount = 14;
+    for (let i = 0; i < sparkCount; i++) {
+      const spark = document.createElement("span");
+      spark.className = "firework-spark";
+      spark.style.setProperty("--spark-rotation", `${(360 / sparkCount) * i}deg`);
+      spark.style.setProperty("--spark-delay", `${0.02 * i}s`);
+      spark.style.setProperty(
+        "--spark-distance",
+        `${80 + Math.random() * 70}px`
+      );
+      const hue = (i * 35 + b * 25 + Math.random() * 20) % 360;
+      spark.style.setProperty("--spark-hue", hue.toFixed(0));
+      burst.appendChild(spark);
+    }
+    overlay.appendChild(burst);
+  }
+
+  document.body.appendChild(overlay);
+  setTimeout(() => overlay.remove(), 1200);
+}
+
 // Call this on page load and after basket changes
 if (document.readyState !== "loading") {
   renderBasketIndicator();
@@ -116,6 +156,7 @@ const origAddToBasket = window.addToBasket;
 window.addToBasket = function (product) {
   origAddToBasket(product);
   renderBasketIndicator();
+  triggerFireworks();
 };
 const origClearBasket = window.clearBasket;
 window.clearBasket = function () {
